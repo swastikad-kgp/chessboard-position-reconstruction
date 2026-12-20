@@ -1,6 +1,6 @@
-﻿# Chessboard Position Reconstruction
+# Chessboard Position Reconstruction
 
-An end-to-end computer vision pipeline for recovering chess positions from perspective-distorted images of printed chess diagrams. The system combines classical image processing, projective geometry and convolutional neural networks to reconstruct board configurations in Forsythâ€“Edwards Notation (FEN).
+An end-to-end computer vision pipeline for recovering chess positions from perspective-distorted images of printed chess diagrams. The system combines classical image processing, projective geometry and convolutional neural networks to reconstruct board configurations in Forsyth–Edwards Notation (FEN).
 
 Developed during the Winter School of AI & Robotics 2026, Technology Robotix Society, IIT Kharagpur.
 
@@ -42,13 +42,13 @@ Restricting the search to outer image regions reduces interference from internal
 
 ### 3. Perspective Rectification
 
-A homography maps the detected quadrilateral to a canonical 256 Ã— 256 board. The rectified image is divided into 64 square crops of size 32 Ã— 32 pixels.
+A homography maps the detected quadrilateral to a canonical 256 × 256 board. The rectified image is divided into 64 square crops of size 32 × 32 pixels.
 
 ![Rectified board](assets/rectified_board.png)
 
 ### 4. Chess Piece Classification
 
-Each crop is normalized using local background intensity and downsampled to 16 Ã— 16 pixels.
+Each crop is normalized using local background intensity and downsampled to 16 × 16 pixels.
 
 The classifier distinguishes 13 classes: an empty square and the six chess piece types for each colour.
 
@@ -56,10 +56,10 @@ The convolution operation is implemented explicitly using PyTorch's `Tensor.unfo
 
 | Layer | Output dimensions |
 |---|---|
-| Preprocessed input | 16 Ã— 16 |
-| Convolution (6 filters, 3 Ã— 3) | 14 Ã— 14 Ã— 6 |
-| ReLU | 14 Ã— 14 Ã— 6 |
-| Average pooling (2 Ã— 2) | 7 Ã— 7 Ã— 6 |
+| Preprocessed input | 16 × 16 |
+| Convolution (6 filters, 3 × 3) | 14 × 14 × 6 |
+| ReLU | 14 × 14 × 6 |
+| Average pooling (2 × 2) | 7 × 7 × 6 |
 | Flatten | 294 |
 | Linear classifier | 13 |
 
@@ -77,7 +77,7 @@ Training uses cross-entropy loss and the Adam optimizer.
 
 ### 5. Position Reconstruction
 
-All 64 squares are classified in a single batch. The predictions are arranged into an 8 Ã— 8 grid and converted into the piece-placement field of FEN.
+All 64 squares are classified in a single batch. The predictions are arranged into an 8 × 8 grid and converted into the piece-placement field of FEN.
 
 ![Reconstructed position](assets/reconstructed_board.png)
 
@@ -122,12 +122,12 @@ Visual inspection revealed blurring, imperfect centering and interference from n
 
 ```text
 chessboard-position-reconstruction/
-â”œâ”€â”€ assets/
-â”œâ”€â”€ chessboard_scanner.ipynb
-â”œâ”€â”€ extract_assets.py
-â”œâ”€â”€ requirements.txt
-â”œâ”€â”€ .gitignore
-â””â”€â”€ README.md
+├── assets/
+├── chessboard_scanner.ipynb
+├── extract_assets.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
 ## Installation
@@ -188,7 +188,7 @@ python extract_assets.py
 
 ## Technologies
 
-Python Â· NumPy Â· SciPy Â· PyTorch Â· Pillow Â· Matplotlib Â· Jupyter
+Python · NumPy · SciPy · PyTorch · Pillow · Matplotlib · Jupyter
 
 ## Author
 
